@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Justin Reid · iOS app engineer and designer, Edinburgh</title>
-  <meta name="description" content="Justin Reid designs and builds iOS apps in Edinburgh, from the first sketch to the App Store: the interface, the Swift and the backend behind it.">
+  <title>Justin Reid · App development, Edinburgh</title>
+  <meta name="description" content="Justin Reid designs and builds apps in Edinburgh for iPhone, Android and Mac, from the first sketch to the store, and leads the teams that ship them.">
   <meta name="author" content="Justin Reid">
   <link rel="canonical" href="https://justinre.id/">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://justinre.id/">
-  <meta property="og:title" content="Justin Reid · iOS app engineer and designer">
-  <meta property="og:description" content="iOS apps from the first sketch to the App Store: the interface, the Swift and the backend behind it. Edinburgh.">
+  <meta property="og:title" content="Justin Reid · App development, Edinburgh">
+  <meta property="og:description" content="Apps for iPhone, Android and Mac, from the first sketch to the store. Edinburgh.">
   <meta property="og:image" content="https://justinre.id/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Justin Reid · iOS app engineer and designer">
-  <meta name="twitter:description" content="iOS apps from the first sketch to the App Store: the interface, the Swift and the backend behind it. Edinburgh.">
+  <meta name="twitter:title" content="Justin Reid · App development, Edinburgh">
+  <meta name="twitter:description" content="Apps for iPhone, Android and Mac, from the first sketch to the store. Edinburgh.">
   <meta name="twitter:image" content="https://justinre.id/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -28,6 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400..600&display=swap">
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="Justin Reid, in markdown">
 
   <script type="application/ld+json">
   {
@@ -36,11 +37,11 @@
     "name": "Justin Reid",
     "url": "https://justinre.id/",
     "image": "https://justinre.id/og.png",
-    "jobTitle": "iOS app engineer and product designer",
+    "jobTitle": "App developer and Scrum Master",
     "email": "mailto:hi@justinre.id",
-    "description": "iOS app engineer and product designer in Edinburgh. Builds iOS apps end to end: design, Swift and SwiftUI, and backend, with experience in fintech and medical research (NHS and international contracts).",
+    "description": "App developer and Scrum Master in Edinburgh. Designs and builds apps for iOS, Android and Mac, including Kotlin Multiplatform, and leads a Scrum team. Experience in fintech and medical research (NHS and international contracts).",
     "address": { "@type": "PostalAddress", "addressLocality": "Edinburgh", "addressCountry": "GB" },
-    "knowsAbout": ["iOS development", "Swift", "SwiftUI", "Product design", "Backend and API development", "App Intents and Siri", "Fintech", "Medical and NHS software"],
+    "knowsAbout": ["App development", "iOS development", "Android development", "Kotlin Multiplatform", "macOS apps", "Scrum", "Swift", "SwiftUI", "Product design", "Backend and API development", "App Intents and Siri", "Fintech", "Medical and NHS software"],
     "sameAs": ["https://github.com/dieeer", "https://www.linkedin.com/in/hijustinreid"]
   }
   </script>
@@ -54,6 +55,9 @@
       <nav class="site-nav" aria-label="Main">
         <a href="#work">Work</a>
         <a href="#contact">Contact</a>
+        <button class="agent-toggle" type="button" aria-pressed="false" aria-controls="agent-view">
+          <span class="agent-switch" aria-hidden="true"></span>Agent<span class="agent-word"> mode</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -66,7 +70,7 @@
       <div class="shell">
         <div class="hero-copy">
           <h1 class="display" id="hero-title">Justin Reid</h1>
-          <p class="lede">I design and build iOS apps in Edinburgh, from the first sketch to the App Store: the interface, the Swift and the backend behind it.</p>
+          <p class="lede">I design and build apps in Edinburgh for iPhone, Android and Mac, from the first sketch to the store, and lead the teams that ship them.</p>
           <div class="actions">
             <a class="btn btn-key" href="mailto:hi@justinre.id">Email me</a>
             <a class="link" href="#work">See the work</a>
@@ -104,7 +108,7 @@
         <div class="about-copy">
           <h2 class="section-title" id="how-title">How I work</h2>
           <div class="prose-block">
-            <p>I work across design, engineering and release, ideally with none of them siloed. Give me a rough idea and I’ll come back with something you can hold.</p>
+            <p>I work across design, engineering and release, ideally with none of them siloed. These days I also run a Scrum team as its Scrum Master, making the architecture, budget, design and team calls. Give me a rough idea and I’ll come back with something you can hold.</p>
             <p>I’ve shipped in fintech and in experimental medical research, including NHS and international contracts, where quality isn’t optional. I also build my own apps and games, where shipping is the point. Small teams, clear scope, no waste.</p>
           </div>
         </div>
@@ -119,6 +123,18 @@
         </aside>
       </div>
     </section>
+    <section class="agent-view" id="agent-view" aria-labelledby="agent-title" hidden>
+      <div class="shell">
+        <div class="agent-bar">
+          <h2 class="agent-title" id="agent-title" tabindex="-1">llms.txt</h2>
+          <div class="agent-actions">
+            <button class="link agent-copy" type="button">Copy</button>
+            <a class="link" href="/llms.txt">Raw</a>
+          </div>
+        </div>
+        <pre class="agent-md"><code></code></pre>
+      </div>
+    </section>
   </main>
 
   <footer class="site-foot">
@@ -130,6 +146,54 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Agent mode: the same portfolio as markdown, from /llms.txt.
+    (() => {
+      const toggle = document.querySelector('.agent-toggle');
+      const view = document.getElementById('agent-view');
+      const human = [...document.querySelectorAll('main > section:not(.agent-view)')];
+      const code = view.querySelector('code');
+      const copy = view.querySelector('.agent-copy');
+      let text = '';
+
+      const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const paint = (md) => md.split('\n').map((line) => {
+        let l = esc(line)
+          .replace(/(https?:\/\/[^\s)]+)/g, '<a href="$1">$1</a>')
+          .replace(/(hi@justinre\.id)/g, '<a href="mailto:$1">$1</a>')
+          .replace(/\*\*([^*]+)\*\*/g, '<b>**$1**</b>');
+        if (/^#{1,3} /.test(line)) return `<span class="md-h">${l}</span>`;
+        if (/^&gt; /.test(l)) return `<span class="md-q">${l}</span>`;
+        return l.replace(/^(- )/, '<span class="md-m">$1</span>');
+      }).join('\n');
+
+      async function set(on, focus) {
+        if (on && !text) {
+          try { text = await (await fetch('/llms.txt')).text(); }
+          catch { text = 'Couldn\u2019t load /llms.txt. Try the Raw link.'; }
+          code.innerHTML = paint(text);
+        }
+        document.body.classList.toggle('is-agent', on);
+        toggle.setAttribute('aria-pressed', String(on));
+        view.hidden = !on;
+        human.forEach((el) => { el.hidden = on; });
+        try { localStorage.setItem('agent', on ? '1' : ''); } catch {}
+        if (on && focus) view.querySelector('.agent-title').focus({ preventScroll: true });
+        if (focus) window.scrollTo({ top: 0 });
+      }
+
+      toggle.addEventListener('click', () => set(toggle.getAttribute('aria-pressed') !== 'true', true));
+      copy.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; }
+        catch { copy.textContent = 'Select and copy'; }
+        setTimeout(() => { copy.textContent = 'Copy'; }, 1600);
+      });
+
+      const params = new URLSearchParams(location.search);
+      let saved = '';
+      try { saved = localStorage.getItem('agent'); } catch {}
+      if (params.has('agent') || location.hash === '#agent' || saved) set(true, false);
+    })();
     // Clears the old React site's service worker from returning visitors.
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => r.unregister()));
