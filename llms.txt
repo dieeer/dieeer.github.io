@@ -1,6 +1,6 @@
 # Justin Reid
 
-> App development in Edinburgh, UK. App developer, Scrum Master and product designer. Builds across iOS, iPadOS, macOS, Android and Kotlin Multiplatform, from the first sketch to the store, and leads the team doing it. Works remotely.
+> App development in Edinburgh, UK. App developer, Scrum Master and product designer. Builds across iOS, iPadOS, macOS, Android and Kotlin Multiplatform, from the first sketch to the store, and leads the team doing it. Works remotely. Open to contract and short-term work.
 
 - Email: hi@justinre.id
 - Site: https://justinre.id
@@ -11,28 +11,36 @@
 
 Employers are left unnamed here on purpose. Details and references are available by email.
 
-### Mobile engineer and Scrum Master (current role)
+### Mobile engineer and Scrum Master (Sep 2026 – now)
 - Leads a Scrum team as its Scrum Master while building across iOS, Android and Kotlin Multiplatform, including Mac apps.
 - Makes the architecture, budget, design and team decisions for the work.
 
-### Medical diagnostics (iOS and Android)
+### Medical diagnostics (iOS and Android, Oct 2024 – Oct 2025)
 - Built smartphone colourimetry tests on iPhone and Android, using the phone's camera to read a test's colour and give a result.
 - Working tests for prostate cancer, drug testing, menopause, fertility, pregnancy and more, on NHS and international contracts.
+- Built an internal research app that exposed the confidence output of Apple's colour APIs, so the image engineering team could create validation data and fine-tune the colour pad detection models.
 - Shipped full right-to-left support for Arabic and Hebrew regions.
 
-### UK high street bank (iOS)
+### UK high street bank (iOS Engineer, joined as Associate, Dec 2022 – Sep 2024)
 - Worked on the bank's iOS app, used by over 1 million customers and rated 4.8 on the App Store during his time there.
-- Built Open Banking features, including Confirmation of Payee.
+- Worked on Open Banking features, including Confirmation of Payee.
+- Part of the bank's agile Scrum team: new APIs and screens, API integration, QA and regression testing.
 
 ### Dating app client in the Netherlands (iOS)
 - International client work on a consumer dating app.
+- Rebuilt the app in SwiftUI for iOS 26, moving it off an old UIKit and storyboard codebase.
+- Rated 4.4 on the App Store from 439 ratings.
 
 ### Own apps
 - Telly: a TV remote for iPhone that Siri can use, for Samsung smart TVs. In App Store review. https://justinre.id/telly/
 
+## Education
+
+- Professional software development bootcamp, 2022
+
 ## Skills
 
-- Apple platforms: Swift and SwiftUI across iPhone and iPad screen sizes, and Mac apps
+- Apple platforms: Swift and SwiftUI across iPhone and iPad screen sizes, and Mac apps; migrating UIKit and storyboard apps to SwiftUI
 - Frameworks: AVFoundation and the camera APIs, Core Data, SwiftData, App Intents (Siri, Shortcuts, Action button)
 - Testing: Swift Testing
 - Localisation, including right-to-left layouts for Arabic and Hebrew
