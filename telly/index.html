@@ -26,7 +26,7 @@
       <nav class="site-nav" aria-label="Main"><a href="/#work">Work</a><a href="/#contact">Contact</a></nav>
     </div>
   </header>
-  <main id="main">
+  <main id="main" class="compact">
     <section class="hero hero--page" aria-labelledby="page-title">
       <div class="hero-art" aria-hidden="true">
         <img src="/assets/hero-reeded.jpg" alt="" loading="eager" decoding="async" fetchpriority="high">
@@ -44,8 +44,20 @@
         </div>
       </div>
     </section>
-    <section class="section" aria-labelledby="siri-title">
+    <section class="section" aria-labelledby="app-title">
       <div class="shell">
+        <h2 class="section-title" id="app-title">The app</h2>
+        <div class="device-row">
+          <figure class="device"><img src="/assets/telly-remote.jpg" width="900" height="1957" loading="lazy" decoding="async" alt="Telly in dark mode: a segmented display reading Living Room, square arrow keys around a brushed steel OK key, steel volume keys and round channel keys."></figure>
+          <figure class="device"><img src="/assets/telly-remote-light.jpg" width="900" height="1957" loading="lazy" decoding="async" alt="Telly in light mode, with the same keys in warm off-white plastic and brushed steel."></figure>
+          <figure class="device"><img src="/assets/telly-siri.jpg" width="900" height="1957" loading="lazy" decoding="async" alt="The What to say page: Siri phrases such as Turn the Telly up, Mute Telly and Press Pause on Telly."></figure>
+          <figure class="device"><img src="/assets/telly-settings.jpg" width="900" height="1957" loading="lazy" decoding="async" alt="Telly settings: three named TVs, an appearance switch for System, Light or Dark, and a Show labels switch."></figure>
+        </div>
+      </div>
+    </section>
+    <section class="section" aria-label="Siri and features">
+      <div class="shell split">
+        <div>
         <h2 class="section-title" id="siri-title">Ask Siri</h2>
         <ul class="quote-list">
           <li><q>Turn the Telly up</q><span>Volume up</span></li>
@@ -55,22 +67,25 @@
           <li><q>Mute Telly</q><span>Mute</span></li>
         </ul>
         <p class="meta">Each command moves the volume three steps. Telly’s actions are also in the Shortcuts app, so you can add your own wording or use them in automations.</p>
-      </div>
-    </section>
-    <section class="section" aria-labelledby="does-title">
-      <div class="shell">
+      
+        </div>
+        <div>
         <h2 class="section-title" id="does-title">What it does</h2>
         <ul class="list">
-          <li><strong>Volume and mute</strong> on large buttons you can hold to keep going</li>
-          <li><strong>Direction pad, OK, Back and Home</strong> for menus and on-screen prompts</li>
+          <li><strong>Volume, channel and mute</strong> on keys that press down and click, with volume repeating while you hold it</li>
+          <li><strong>Arrows, OK, Back and Home</strong> for menus and on-screen prompts</li>
           <li><strong>Finds your TV by itself</strong> on your Wi-Fi, or enter its address</li>
-          <li><strong>Siri and Shortcuts</strong> for volume and mute without opening the app</li>
+          <li><strong>Siri, Shortcuts and the Action button</strong> for any key without opening the app</li>
+          <li><strong>Every TV in the house</strong> by name, in light or dark</li>
           <li><strong>Report a problem</strong> from inside the app, with the details shown before you send</li>
         </ul>
+      
+        </div>
       </div>
     </section>
-    <section class="section" aria-labelledby="setup-title">
-      <div class="shell">
+    <section class="section" aria-label="Setting up and compatibility">
+      <div class="shell split">
+        <div>
         <h2 class="section-title" id="setup-title">Setting up</h2>
         <ol class="steps">
           <li><span><strong>Open Telly</strong>It looks for TVs on your Wi-Fi. Allow local network access when iOS asks.</span></li>
@@ -78,14 +93,15 @@
           <li><span><strong>Choose Allow on the TV</strong>The TV asks once. No remote nearby? Plug a USB keyboard into the TV and use the arrow keys and Enter.</span></li>
           <li><span><strong>Try it</strong>Say “Louder on Telly”.</span></li>
         </ol>
-      </div>
-    </section>
-    <section class="section" aria-labelledby="works-title">
-      <div class="shell">
+      
+        </div>
+        <div>
         <h2 class="section-title" id="works-title">Works with</h2>
         <div class="prose-block">
           <p>Samsung smart TVs, on the same Wi-Fi as your iPhone.</p>
           <p>Telly collects no data. It talks only to your TV, over your home network. <a class="link" href="/telly/privacy/">Privacy policy</a></p>
+        </div>
+      
         </div>
       </div>
     </section>

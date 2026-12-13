@@ -647,6 +647,72 @@ a {
   background: #0b0b0c;
 }
 
+.device-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.device-row .device {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .device-row {
+    grid-template-columns: repeat(4, 240px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 8px 4px 40px;
+  }
+
+  .device-row .device {
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- Compact product pages ---------- */
+
+.compact .section {
+  padding: 72px 0;
+}
+
+.compact .section-title {
+  font-size: clamp(30px, 3.5vw, 36px);
+  margin-bottom: 28px;
+}
+
+.compact .hero--page {
+  min-height: 420px;
+}
+
+.compact .hero--page .hero-copy {
+  padding-top: 88px;
+}
+
+.compact .device-row {
+  grid-template-columns: repeat(4, 200px);
+  justify-content: space-between;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .compact .device-row {
+    grid-template-columns: repeat(4, 200px);
+    justify-content: start;
+  }
+}
+
 /* ---------- How I work and contact ---------- */
 
 .about {
