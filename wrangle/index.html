@@ -1,407 +1,74 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Wrangle — Subject-aware video color grading</title>
-  <meta name="description" content="Wrangle is a native iOS app for subject-aware video color grading. Pick a subject by tapping or lassoing it, then grade just that subject — or just the background — while an on-device model keeps the selection locked on as it moves. Everything runs on-device." />
-  <meta name="author" content="Justin Reid" />
+  <title>Wrangle · Subject-aware video colour grading</title>
+  <meta name="description" content="Wrangle is a native iOS app for subject-aware video colour grading. Pick a subject by tapping or lassoing it, then grade just that subject or just the background, while an on-device model keeps the selection locked on as it moves." />
   <link rel="canonical" href="https://justinre.id/wrangle/" />
-
-  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://justinre.id/wrangle/" />
-  <meta property="og:title" content="Wrangle — Subject-aware video color grading" />
-  <meta property="og:description" content="Grade a video like a photo — one subject at a time. Native iOS, fully on-device. In TestFlight beta." />
+  <meta property="og:title" content="Wrangle · Subject-aware video colour grading" />
+  <meta property="og:description" content="Wrangle is a native iOS app for subject-aware video colour grading. Pick a subject by tapping or lassoing it, then grade just that subject or just the background, while an on-device model keeps the selection locked on as it moves." />
   <meta property="og:image" content="https://justinre.id/wrangle/screenshots/wrangle-01.png" />
-
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Wrangle — Subject-aware video color grading" />
-  <meta name="twitter:description" content="Grade a video like a photo — one subject at a time. Native iOS, fully on-device. In TestFlight beta." />
   <meta name="twitter:image" content="https://justinre.id/wrangle/screenshots/wrangle-01.png" />
-
   <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="apple-touch-icon" href="/logo192.png" />
-  <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #fafaf8;
-      --card: #ffffff;
-      --text: #111111;
-      --muted: #555555;
-      --subtle: #8a8a86;
-      --border: #e6e6e2;
-      --hover: #f3f3f0;
-      --dot: #1f9d57;
-      --ring: rgba(17,17,17,0.35);
-      --shadow: 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.04);
-      --accent: #d98a2b;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0e0e10;
-        --card: #161618;
-        --text: #f4f4f1;
-        --muted: #a6a6a2;
-        --subtle: #76766f;
-        --border: #262628;
-        --hover: #1d1d20;
-        --dot: #3ecf8e;
-        --ring: rgba(244,244,241,0.4);
-        --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 12px 32px rgba(0,0,0,0.35);
-        --accent: #e8a24f;
-      }
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      line-height: 1.6;
-    }
-
-    a { color: inherit; }
-
-    :focus-visible {
-      outline: 2px solid var(--ring);
-      outline-offset: 3px;
-      border-radius: 4px;
-    }
-
-    .wrap {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 84px 24px 88px;
-    }
-
-    /* Entrance motion */
-    .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .d1 { animation-delay: 0.10s; }
-    .d2 { animation-delay: 0.18s; }
-    .d3 { animation-delay: 0.26s; }
-    .d4 { animation-delay: 0.34s; }
-    .d5 { animation-delay: 0.42s; }
-
-    @keyframes rise { to { opacity: 1; transform: none; } }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .reveal { animation: none; opacity: 1; transform: none; }
-    }
-
-    /* ---------- Back link ---------- */
-    .back {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
-      text-decoration: none;
-      margin-bottom: 28px;
-    }
-    .back:hover { color: var(--text); }
-    .back .arrow { transition: transform 0.15s ease; }
-    .back:hover .arrow { transform: translateX(-3px); }
-
-    /* ---------- Header ---------- */
-    header { margin-bottom: 48px; }
-
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      background: var(--card);
-      border-radius: 999px;
-      padding: 6px 13px 6px 11px;
-      margin-bottom: 26px;
-    }
-
-    .status .pulse {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--dot);
-      box-shadow: 0 0 0 0 var(--dot);
-      animation: pulse 2.4s infinite;
-    }
-
-    @keyframes pulse {
-      0%   { box-shadow: 0 0 0 0 rgba(31,157,87,0.5); }
-      70%  { box-shadow: 0 0 0 7px rgba(31,157,87,0); }
-      100% { box-shadow: 0 0 0 0 rgba(31,157,87,0); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .status .pulse { animation: none; }
-    }
-
-    header h1 {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: clamp(2.6rem, 7vw, 4rem);
-      font-weight: 500;
-      letter-spacing: -0.035em;
-      line-height: 1.02;
-      margin-bottom: 14px;
-    }
-
-    .role {
-      font-family: 'Newsreader', Georgia, serif;
-      font-style: italic;
-      font-size: clamp(1.15rem, 3vw, 1.45rem);
-      font-weight: 400;
-      color: var(--text);
-      margin-bottom: 24px;
-    }
-
-    header .intro {
-      color: var(--muted);
-      font-size: 15.5px;
-      max-width: 600px;
-      line-height: 1.7;
-    }
-
-    .hero-cta {
-      margin-top: 30px;
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .cta-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      background: var(--text);
-      color: var(--bg);
-      padding: 12px 20px;
-      border-radius: 12px;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-    .cta-pill:hover { transform: translateY(-1px); opacity: 0.9; }
-    .cta-pill .arrow { transition: transform 0.15s ease; }
-    .cta-pill:hover .arrow { transform: translateX(3px); }
-
-    .cta-note { font-size: 13px; color: var(--subtle); }
-
-    /* ---------- Sections ---------- */
-    .section { margin-bottom: 52px; }
-
-    .section-label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--subtle);
-      margin-bottom: 18px;
-    }
-
-    /* ---------- Gallery ---------- */
-    .gallery {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .shot {
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #000;
-      box-shadow: var(--shadow);
-      line-height: 0;
-      max-width: 300px;
-      width: 100%;
-    }
-
-    .shot img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* ---------- Feature list ---------- */
-    .features {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .feature {
-      background: var(--card);
-      padding: 16px 22px;
-      display: flex;
-      gap: 14px;
-      align-items: center;
-    }
-
-    .feature-dot {
-      width: 7px;
-      height: 7px;
-      min-width: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .feature-title { font-weight: 500; font-size: 14.5px; }
-
-    /* ---------- Prose ---------- */
-    .prose {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 18px;
-      color: var(--muted);
-      line-height: 1.75;
-      max-width: 600px;
-    }
-    .prose p + p { margin-top: 16px; }
-    .prose strong { color: var(--text); font-weight: 600; }
-
-    /* ---------- Footer ---------- */
-    footer {
-      margin-top: 56px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--subtle);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 18px;
-      align-items: center;
-    }
-    footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--text); }
-    footer .spacer { flex: 1; }
-
-    /* ---------- Responsive ---------- */
-    @media (max-width: 480px) {
-      .wrap { padding: 48px 18px 64px; }
-      .feature { padding: 16px 16px; }
-      .cta-pill { flex: 1; justify-content: center; }
-    }
-  </style>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Wrangle",
-    "operatingSystem": "iOS",
-    "applicationCategory": "MultimediaApplication",
-    "url": "https://justinre.id/wrangle/",
-    "description": "Native iOS app for subject-aware video color grading. Pick a subject by tapping or lassoing it, then grade just that subject — or just the background — while an on-device Track-Anything model keeps the selection locked on as it moves. Everything runs on-device.",
-    "author": {
-      "@type": "Person",
-      "name": "Justin Reid",
-      "url": "https://justinre.id/"
-    }
-  }
-  </script>
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <meta name="theme-color" content="#06090e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400..600&display=swap" />
+  <link rel="stylesheet" href="/assets/site.css" />
 </head>
 <body>
-  <main class="wrap">
-    <a class="back reveal" href="/"><span class="arrow" aria-hidden="true">&larr;</span> Justin Reid</a>
-
-    <header class="reveal d1">
-      <span class="status">
-        <span class="pulse" aria-hidden="true"></span>
-        In TestFlight beta
-      </span>
-      <h1>Wrangle</h1>
-      <p class="role">Grade a video like a photo — one subject at a time.</p>
-      <p class="intro">
-        Tap or lasso a subject, then grade just it — or just the background. The mask
-        tracks the subject as it moves. It all runs on the phone.
-      </p>
-      <div class="hero-cta">
-        <a class="cta-pill" href="https://testflight.apple.com/join/wYA38jbs" target="_blank" rel="noreferrer">
-          Join the TestFlight beta <span class="arrow" aria-hidden="true">&rarr;</span>
-        </a>
-        <span class="cta-note">iOS · free while in beta</span>
-      </div>
-    </header>
-
-    <section class="section reveal d2">
-      <p class="section-label">Screenshots</p>
-      <div class="gallery">
-        <div class="shot">
-          <img src="screenshots/wrangle-01.png" alt="Wrangle detecting a subject in a video, ready to grade, with exposure, brightness, contrast and saturation controls" width="1320" height="2868" loading="lazy">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="shell">
+      <a class="wordmark" href="/">Justin Reid</a>
+      <nav class="site-nav" aria-label="Main"><a href="/#work">Work</a><a href="/#contact">Contact</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero hero--page" aria-labelledby="page-title">
+      <div class="hero-art" aria-hidden="true"><img src="/assets/hero-reeded.jpg" alt="" /></div>
+      <div class="shell">
+        <div class="hero-copy">
+          <p class="status">In TestFlight beta</p>
+          <h1 class="display" id="page-title">Wrangle</h1>
+          <p class="lede">Grade a video like a photo, one subject at a time. Tap or lasso a subject, then grade just it or just the background, while the mask follows it as it moves. It all runs on the phone.</p>
+          <div class="actions"><a class="btn btn-key" href="https://testflight.apple.com/join/wYA38jbs">Join the beta</a><span class="meta">iOS · free while in beta</span></div>
         </div>
       </div>
     </section>
-
-    <section class="section reveal d3">
-      <p class="section-label">What it does</p>
-      <div class="features">
-        <div class="feature">
-          <span class="feature-dot" aria-hidden="true"></span>
-          <div class="feature-title">Tap or lasso to pick a subject</div>
-        </div>
-        <div class="feature">
-          <span class="feature-dot" aria-hidden="true"></span>
-          <div class="feature-title">Grade the subject, or invert for the background</div>
-        </div>
-        <div class="feature">
-          <span class="feature-dot" aria-hidden="true"></span>
-          <div class="feature-title">Exposure, brightness, contrast, saturation</div>
-        </div>
-        <div class="feature">
-          <span class="feature-dot" aria-hidden="true"></span>
-          <div class="feature-title">Feather and edge refinement, mask preview, before/after</div>
-        </div>
-        <div class="feature">
-          <span class="feature-dot" aria-hidden="true"></span>
-          <div class="feature-title">In-app library picker with resolution badges</div>
-        </div>
-        <div class="feature">
-          <span class="feature-dot" aria-hidden="true"></span>
-          <div class="feature-title">Export back to Photos</div>
+    <section class="section" aria-labelledby="shots-title">
+      <div class="shell">
+        <h2 class="section-title" id="shots-title">Screens</h2>
+        <div class="shots">
+          <img src="/wrangle/screenshots/wrangle-01.png" alt="Wrangle grading a squirrel in a garden video: the subject selected, with feather, edge and brightness controls" width="300" />
+          <img src="/wrangle/screenshots/wrangle-02.png" alt="Second Wrangle screenshot" width="300" />
         </div>
       </div>
     </section>
-
-    <footer class="reveal d4">
-      <span>&copy; <span id="year">2026</span> Justin Reid · Edinburgh, UK</span>
-      <span class="spacer"></span>
-      <a href="./privacy.html">Privacy</a>
-      <a href="./support.html">Support</a>
-      <a href="./terms.html">Terms</a>
-      <a href="/">Portfolio</a>
-    </footer>
+    <section class="section" aria-labelledby="does-title">
+      <div class="shell">
+        <h2 class="section-title" id="does-title">What it does</h2>
+        <ul class="list">
+          <li>Tap or lasso to pick a subject</li>
+          <li>Grade the subject, or invert to grade the background</li>
+          <li>Exposure, brightness, contrast and saturation</li>
+          <li>Feather and edge refinement, mask preview, before and after</li>
+          <li>In-app library picker with resolution badges</li>
+          <li>Export back to Photos</li>
+        </ul>
+      </div>
+    </section>
   </main>
-
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <footer class="site-foot">
+    <div class="shell">
+      <span>© 2026 Justin Reid · Edinburgh</span>
+      <nav aria-label="Wrangle"><a href="/wrangle/">Wrangle</a><a href="/wrangle/privacy.html">Privacy</a><a href="/wrangle/support.html">Support</a><a href="/wrangle/terms.html">Terms</a></nav>
+    </div>
+  </footer>
 </body>
 </html>
