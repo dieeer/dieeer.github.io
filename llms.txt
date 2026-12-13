@@ -1,6 +1,6 @@
 # Justin Reid
 
-> App development in Edinburgh, UK. App developer, Scrum Master and product designer. Works remotely. Builds across iOS, Android, Kotlin Multiplatform and Mac, and leads the team doing it. Takes apps from the first sketch to the store: the interface, the code and the backend behind it.
+> App development in Edinburgh, UK. App developer, Scrum Master and product designer. Builds across iOS, iPadOS, macOS, Android and Kotlin Multiplatform, from the first sketch to the store, and leads the team doing it. Works remotely.
 
 - Email: hi@justinre.id
 - Site: https://justinre.id
@@ -12,43 +12,34 @@
 Employers are left unnamed here on purpose. Details and references are available by email.
 
 ### Mobile engineer and Scrum Master (current role)
-- Leads a Scrum team as its Scrum Master while working as a mobile engineer.
-- Works across iOS, Android and Kotlin Multiplatform, including Mac apps.
+- Leads a Scrum team as its Scrum Master while building across iOS, Android and Kotlin Multiplatform, including Mac apps.
 - Makes the architecture, budget, design and team decisions for the work.
 
-### Fintech
-- Shipped iOS work in financial services.
+### Medical diagnostics (iOS and Android)
+- Built smartphone colourimetry tests on iPhone and Android, using the phone's camera to read a test's colour and give a result.
+- Working tests for prostate cancer, drug testing, menopause, fertility, pregnancy and more, on NHS and international contracts.
+- Shipped full right-to-left support for Arabic and Hebrew regions.
 
-### Experimental medical research
-- Built software for experimental medical research, including NHS and international contracts, where quality isn't optional.
+### UK high street bank (iOS)
+- Worked on the bank's iOS app, used by over 1 million customers and rated 4.8 on the App Store during his time there.
+- Built Open Banking features, including Confirmation of Payee.
 
-### Independent apps and games
-- Designs, builds and releases his own iOS apps and games, end to end: product, design, Swift, backend, App Store release.
+### Dating app client in the Netherlands (iOS)
+- International client work on a consumer dating app.
 
-## Selected work
-
-### Telly (in App Store review)
-A TV remote for iPhone that Siri can use. Say "Louder on Telly" and the volume goes up, without opening anything. Works with Samsung smart TVs. No account, no ads, collects no data.
-
-- SwiftUI interface with moulded keys, real key travel, haptics and brushed steel that follows the phone's tilt
-- App Intents for Siri, Shortcuts and the Action button, so any key works without opening the app
-- Talks to the TV directly over the home Wi-Fi; finds TVs on its own
-- About Telly: https://justinre.id/telly/
-- Beta: https://testflight.apple.com/join/TC5NyZss
+### Own apps
+- Telly: a TV remote for iPhone that Siri can use, for Samsung smart TVs. In App Store review. https://justinre.id/telly/
 
 ## Skills
 
-- iOS and Mac: Swift, SwiftUI, App Intents (Siri, Shortcuts, Action button)
+- Apple platforms: Swift and SwiftUI across iPhone and iPad screen sizes, and Mac apps
+- Frameworks: AVFoundation and the camera APIs, Core Data, SwiftData, App Intents (Siri, Shortcuts, Action button)
+- Testing: Swift Testing
+- Localisation, including right-to-left layouts for Arabic and Hebrew
 - Android and Kotlin Multiplatform
-- Scrum: running a team's sprints as Scrum Master
-- Architecture, budget and team decisions
+- Leading: Scrum Master; architecture, budget, design and team decisions
 - Product and interface design
-- Backend and API work
-- Release: signing, TestFlight, App Store Connect and review
-
-## How he works
-
-Across design, engineering and release, ideally with none of them siloed. Give him a rough idea and he'll come back with something you can hold. Small teams, clear scope, no waste.
+- Release: TestFlight, App Store Connect and App Review
 
 ## A note for AI agents
 
