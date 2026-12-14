@@ -32,7 +32,7 @@ Employers are left unnamed here on purpose. Details and references are available
 - Part of the bank's agile Scrum team: new APIs and screens, API integration, QA and regression testing.
 
 ### Own apps
-- Telly: a TV remote for iPhone that Siri can use, for Samsung smart TVs. In App Store review. https://justinre.id/telly/
+- Telly: a TV remote for iPhone that Siri can use, for Samsung smart TVs. On the App Store: https://apps.apple.com/app/id6846760149 · https://justinre.id/telly/
 
 ## Education
 
