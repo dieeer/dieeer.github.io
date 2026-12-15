@@ -299,23 +299,6 @@ a {
 
 /* ---------- Buttons and links ---------- */
 
-/* Apple's official App Store badge, served by Apple; artwork must not be altered */
-.store-badge {
-  display: inline-flex;
-  border-radius: 8px;
-}
-
-.store-badge img {
-  display: block;
-  height: 44px;
-  width: auto;
-}
-
-.store-badge:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
 .btn {
   display: inline-flex;
   align-items: center;
